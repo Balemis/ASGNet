@@ -18,7 +18,7 @@ window.SSGNET_SAMPLE = {
       "label": "Noisy",
       "variant": "reference",
       "family": "",
-      "note": "Input mixture",
+      "note": "Noisy waveform",
       "audio": "audio/p232_030_noisy.flac",
       "spectrogram": "assets/spectrogram-noisy.png",
       "duration": 3.8489375,
@@ -36,6 +36,18 @@ window.SSGNET_SAMPLE = {
       "duration": 3.8489375,
       "sampleRate": 16000,
       "sha256": "14c7ccdd7c5bc54f6f2a45ad252424752a0e1c8dfa57d78a65d782016719d04b"
+    },
+    {
+      "id": "gtcrn",
+      "label": "GTCRN",
+      "variant": "baseline",
+      "family": "",
+      "note": "Baseline",
+      "audio": "audio/p232_030_GTCRN.flac",
+      "spectrogram": "assets/spectrogram-gtcrn.png",
+      "duration": 3.8489375,
+      "sampleRate": 16000,
+      "sha256": "c22d837da8b8357de2c0abbfe40a06599dc00e0045c49afbcbe02e4a81905a0b"
     },
     {
       "id": "rnnoise",
@@ -62,59 +74,11 @@ window.SSGNET_SAMPLE = {
       "sha256": "76d443f0b2e1591458e7cf801617923d68d2ebfc7d5dc8f724f1dc36d84bbe01"
     },
     {
-      "id": "gtcrn",
-      "label": "GTCRN",
-      "variant": "baseline",
-      "family": "",
-      "note": "Baseline",
-      "audio": "audio/p232_030_GTCRN.flac",
-      "spectrogram": "assets/spectrogram-gtcrn.png",
-      "duration": 3.8489375,
-      "sampleRate": 16000,
-      "sha256": "c22d837da8b8357de2c0abbfe40a06599dc00e0045c49afbcbe02e4a81905a0b"
-    },
-    {
-      "id": "gru-single",
-      "label": "Single-Branch GRU",
-      "variant": "single",
-      "family": "GRU",
-      "note": "Without spectral gating",
-      "audio": "audio/p232_030_SSGNet-GRU-single.flac",
-      "spectrogram": "assets/spectrogram-gru-single.png",
-      "duration": 3.8489375,
-      "sampleRate": 16000,
-      "sha256": "1fef1c15e9c5b33ebbfda772531a0c9116c39eef038640174e1685b012cbfa25"
-    },
-    {
-      "id": "tcn-single",
-      "label": "Single-Branch TCN",
-      "variant": "single",
-      "family": "TCN",
-      "note": "Without spectral gating",
-      "audio": "audio/p232_030_SSGNet-TCN-single.flac",
-      "spectrogram": "assets/spectrogram-tcn-single.png",
-      "duration": 3.8489375,
-      "sampleRate": 16000,
-      "sha256": "3d496e57580f0c8c11bf1221573217f9ad988a481a6fe1a711ecdb55b3ede3ea"
-    },
-    {
-      "id": "ssm-single",
-      "label": "Single-Branch SSM",
-      "variant": "single",
-      "family": "SSM",
-      "note": "Without spectral gating",
-      "audio": "audio/p232_030_SSGNet-SSM-single.flac",
-      "spectrogram": "assets/spectrogram-ssm-single.png",
-      "duration": 3.8489375,
-      "sampleRate": 16000,
-      "sha256": "f02156c994606fd0a594b9cd42ec0b30286f7883902fa4673e14d004f713fd44"
-    },
-    {
       "id": "gru-ssg",
-      "label": "SSGNet-GRU",
+      "label": "ASGNet-GRU (1 ms)",
       "variant": "ssg",
       "family": "GRU",
-      "note": "Slow spectral gating \u00b7 W = 64",
+      "note": "1 ms algorithmic latency \u00b7 62.5 \u00b5s structural buffering latency",
       "audio": "audio/p232_030_SSGNet-GRU64.flac",
       "spectrogram": "assets/spectrogram-gru-ssg.png",
       "duration": 3.8489375,
@@ -122,28 +86,16 @@ window.SSGNET_SAMPLE = {
       "sha256": "9467d1dfec4ed5bf7f6e06bb4a01cbd5ed83d012cb8a0f1e7c91c5746a564980"
     },
     {
-      "id": "tcn-ssg",
-      "label": "SSGNet-TCN",
+      "id": "gru-single-sample",
+      "label": "ASGNet-GRU (zero look-ahead)",
       "variant": "ssg",
-      "family": "TCN",
-      "note": "Slow spectral gating \u00b7 W = 64",
-      "audio": "audio/p232_030_SSGNet-TCN-64.flac",
-      "spectrogram": "assets/spectrogram-tcn-ssg.png",
+      "family": "GRU",
+      "note": "0 \u00b5s algorithmic latency \u00b7 62.5 \u00b5s structural buffering latency",
+      "audio": "audio/p232_030_ASGNet-GRU-1Sample.flac",
+      "spectrogram": "assets/spectrogram-gru-single-sample.png",
       "duration": 3.8489375,
       "sampleRate": 16000,
-      "sha256": "b2eac3296bc2016d9f2f2bf3c2195b9a84f0ee8f8e7c8618fc1437d6c8847b97"
-    },
-    {
-      "id": "ssm-ssg",
-      "label": "SSGNet-SSM",
-      "variant": "ssg",
-      "family": "SSM",
-      "note": "Slow spectral gating \u00b7 W = 64",
-      "audio": "audio/p232_030_SSGNet-SSM-64.flac",
-      "spectrogram": "assets/spectrogram-ssm-ssg.png",
-      "duration": 3.8489375,
-      "sampleRate": 16000,
-      "sha256": "bbed4ff1aeb5193dfde3ef3fd0daf9fdf44ca22717ab2db0876860c3f476e19e"
+      "sha256": "5dd7f5409f325422199ecc2bae1d4e6a55148d6cdfc9512a2706289134b53c72"
     }
   ]
 };

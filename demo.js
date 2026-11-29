@@ -2,7 +2,6 @@
   "use strict";
   const sample = window.SSGNET_SAMPLE;
   if (!sample) return;
-  const methods = new Map(sample.methods.map(method => [method.id, method]));
   const status = document.getElementById("playback-status");
   const positionOption = document.getElementById("keep-position");
   let activeAudio = null;
@@ -22,7 +21,7 @@
     });
   }
 
-  function connectAudio(audio) {
+  function connectAudio(audio, displayName) {
     audio.addEventListener("play", () => {
       const previous = activeAudio;
       const previousTime = previous ? previous.currentTime : lastPosition;
@@ -39,7 +38,7 @@
       }
       activeAudio = audio;
       highlightMethod(audio.dataset.method);
-      status.textContent = `Playing ${methods.get(audio.dataset.method).label}`;
+      status.textContent = `Playing ${displayName}`;
     });
     audio.addEventListener("timeupdate", () => {
       if (activeAudio === audio) {
@@ -49,7 +48,7 @@
     });
     audio.addEventListener("pause", () => {
       if (activeAudio === audio && !audio.ended) {
-        status.textContent = `Paused · ${methods.get(audio.dataset.method).label}`;
+        status.textContent = `Paused · ${displayName}`;
       }
     });
     audio.addEventListener("ended", () => {
@@ -116,7 +115,7 @@
     row.dataset.family = method.family;
     const label = document.createElement("div");
     label.className = "method-label";
-    const name = document.createElement("h4");
+    const name = document.createElement("div");
     name.className = "method-name";
     name.textContent = method.label;
     const note = document.createElement("small");
@@ -141,20 +140,11 @@
     download.setAttribute("aria-label", `Download ${method.label} FLAC`);
     cell.append(audio, download);
     row.append(label, cell, makeSpectrogram(method));
-    connectAudio(audio);
+    connectAudio(audio, method.label);
     return row;
   }
 
-  const groups = [
-    ["reference-rows", ["noisy", "clean"]],
-    ["baseline-rows", ["rnnoise", "convtasnet", "gtcrn"]],
-    ["gru-rows", ["gru-single", "gru-ssg"]],
-    ["tcn-rows", ["tcn-single", "tcn-ssg"]],
-    ["ssm-rows", ["ssm-single", "ssm-ssg"]],
-  ];
-  for (const [container, ids] of groups) {
-    document.getElementById(container).replaceChildren(...ids.map(id => makeRow(methods.get(id))));
-  }
+  document.getElementById("baseline-rows").replaceChildren(...sample.methods.map(makeRow));
   document.getElementById("reset-playback").addEventListener("click", () => {
     document.querySelectorAll("audio").forEach(audio => {
       audio.pause();
