@@ -24,32 +24,32 @@
       <p class="eyebrow">Online supplementary material</p>
       <h1 id="paper-title">Ultra Low-Latency Time-Domain Speech Enhancement via Auxiliary Spectral Gating</h1>
       <p class="authors">Xiang Ye <span>·</span> Wenbin Jiang <span>·</span> Jiatao Yan</p>
-      <p class="affiliation">Hangzhou Dianzi University, Hangzhou, China</p>
-    <section id="abstract" class="hero-abstract" aria-labelledby="abstract-heading"><div class="section-heading"><div><h2 id="abstract-heading">Abstract</h2></div></div><div class="abstract-copy"><p>Most time–frequency domain speech enhancement methods incur substantial computational costs under stringent latency constraints due to increased frame processing rates, whereas time-domain methods can achieve sample-level latency but typically lack explicit spectral modeling. To address these limitations, this letter proposes an ultra low-latency time-domain speech enhancement method with auxiliary spectral conditioning. Specifically, the proposed method performs sample-wise speech enhancement through temporal modeling and direct waveform reconstruction. The auxiliary spectral module processes historical spectra at a low frame rate to generate channel-wise gates that modulate the encoded waveform features, with gate reuse across successive waveform updates enabling spectral conditioning with low computational overhead and no additional waveform look-ahead. Experiments on the VoiceBank+DEMAND benchmark demonstrate the effectiveness of the proposed method across different temporal backbones, with zero algorithmic latency and 62.5 µs structural buffering latency at 16 kHz. With a gated recurrent unit backbone, the proposed method achieves a PESQ of 2.48, an eSTOI of 0.84, and an SI-SNR of 16.89 dB with only 49.95 K parameters and 0.43 G MACs/s.</p></div></section>
+      <p class="affiliation">School of Communication Engineering, Hangzhou Dianzi University, Hangzhou, China</p>
+    <section id="abstract" class="hero-abstract" aria-labelledby="abstract-heading"><div class="section-heading"><div><h2 id="abstract-heading">Abstract</h2></div></div><div class="abstract-copy"><p>Most time–frequency domain speech enhancement methods incur substantial computational costs under stringent latency constraints due to increased frame processing rates, whereas time-domain methods can achieve sample-level latency but typically lack explicit spectral modeling. To address these limitations, this letter proposes an ultra low-latency time-domain speech enhancement method with auxiliary spectral gating. Specifically, the proposed method performs sample-wise speech enhancement through temporal modeling and direct waveform reconstruction. The auxiliary spectral module processes historical spectra at a low frame rate to generate channel-wise gates that modulate the encoded waveform features, with gate reuse across successive waveform updates enabling spectral gating with low computational overhead and no additional waveform look-ahead. Experiments on the VoiceBank+DEMAND benchmark demonstrate the effectiveness of the proposed method across different temporal backbones. With zero algorithmic latency and 62.5 µs structural buffering latency at 16 kHz, ASGNet achieves a PESQ of 2.48, eSTOI of 0.84, and SI-SNR of 16.89 dB with only 49.95 K parameters and 0.43 G MACs/s.</p></div></section>
       <a class="primary-link" href="#audio">Listen to the samples <span aria-hidden="true">↓</span></a>
-      <dl class="metrics" aria-label="ASGNet-GRU single-sample configuration">
+      <dl class="metrics" aria-label="ASGNet single-sample configuration">
         <div><dt>Algorithmic latency</dt><dd>0 <span>µs</span></dd></div>
         <div><dt>Structural buffering latency</dt><dd>62.5 <span>µs</span></dd></div>
         <div><dt>Parameters</dt><dd>49.95 <span>K</span></dd></div>
         <div><dt>Matrix cost</dt><dd>0.43 <span>G MACs/s</span></dd></div>
       </dl>
-      <p class="metric-note">Zero-look-ahead ASGNet-GRU at 16 kHz. The waveform encoder uses kernel size <var>K</var> = 1 and stride <var>S</var> = 1. The spectral window and hop are <var>W</var> = 64 and <var>H</var> = 32 samples.</p>
+      <p class="metric-note">Zero-look-ahead ASGNet at 16 kHz. The waveform encoder uses kernel size <var>K</var> = 1 and stride <var>S</var> = 1. The spectral window and hop are <var>W</var> = 64 and <var>H</var> = 32 samples.</p>
     </section>
 
     <section id="overview" class="section overview-section" aria-labelledby="overview-heading">
       <div class="section-heading"><div><h2 id="overview-heading">Proposed method</h2></div></div>
-      <p class="section-intro">The Auxiliary Spectral Gating Network (ASGNet) uses historical spectra to guide sample-wise waveform enhancement. Gate reuse keeps spectral processing at a lower update rate and adds no waveform look-ahead.</p>
+      <p class="section-intro">The Waveform Enhancement Branch encodes the noisy waveform one sample at a time. The Auxiliary Spectral Branch uses historical spectra to guide enhancement without adding waveform look-ahead.</p>
       <figure class="architecture-figure"><a href="assets/architecture.png" target="_blank" rel="noopener"><img src="assets/architecture.png" alt="ASGNet architecture showing channel-wise gating before the waveform GRU and gate reuse across successive samples." loading="lazy"></a><figcaption>(A) Waveform Enhancement Branch (blue) and Auxiliary Spectral Branch (orange). (B) Auxiliary Spectral Gating.</figcaption></figure>
       <ol class="mechanism">
-        <li><div><h3>Auxiliary Spectral Branch</h3><p>F-Bi-GRU encodes historical log-magnitude spectra along frequency. F-Mean Pool averages over frequency bins, and T-GRU models the resulting frame sequence.</p></div></li>
-        <li><div><h3>Auxiliary Spectral Gating</h3><p>Gate Projection and a scaled sigmoid produce channel-wise gates. Pre-Gate multiplies encoder features by these gates before temporal modeling. Each gate is reused until the next spectral update.</p></div></li>
-        <li><div><h3>Waveform Enhancement Branch</h3><p>A unidirectional GRU processes the modulated features sample by sample. A pointwise decoder predicts a residual that is added to the noisy waveform.</p></div></li>
+        <li><div><h3>Waveform encoding</h3><p>A one-dimensional convolution encodes the noisy waveform with a stride of one sample.</p></div></li>
+        <li><div><h3>Auxiliary spectral gating</h3><p>The auxiliary branch encodes each log-magnitude spectrum along frequency, averages the frequency features, and updates a temporal GRU. It projects the GRU state to channel-wise gates that scale successive waveform encoder features until the next spectral hop.</p></div></li>
+        <li><div><h3>Waveform reconstruction</h3><p>A unidirectional GRU processes the gated features. A pointwise decoder predicts a residual that is added to the noisy sample to produce the enhanced sample.</p></div></li>
       </ol>
     </section>
 
     <section id="audio" class="section audio-section" aria-labelledby="audio-heading">
-      <div class="section-heading"><h2 id="audio-heading">Comparison with baseline methods</h2><span class="sample-chip">VoiceBank+DEMAND</span></div>
-      <p class="section-intro">All samples are from the same test utterance. ASGNet-GRU is shown at 0 µs and 1 ms algorithmic latency, with 62.5 µs structural buffering latency in both cases.</p>
+      <div class="section-heading"><h2 id="audio-heading">Comparison with representative methods</h2><span class="sample-chip">VoiceBank+DEMAND</span></div>
+      <p class="section-intro">All samples are from the same test utterance. ASGNet is shown at 0 µs and 1 ms algorithmic latency, with 62.5 µs structural buffering latency in both cases.</p>
       <div id="baseline-samples" class="comparison-panel">
         <div class="comparison-toolbar">
           <p>Shared spectrogram magnitude scale (−80 to 0 dB)</p>
@@ -61,7 +61,7 @@
         </div>
         <div class="comparison-footer"><span id="playback-status" role="status" aria-live="polite">Ready to listen</span><span>Mono · 16 kHz · FLAC</span></div>
       </div>
-      <noscript><p>Enable JavaScript to display the audio and spectrogram comparisons, or <a href="audio/p232_030_ASGNet-GRU-1Sample.flac">download the single-sample ASGNet-GRU example</a>.</p></noscript>
+      <noscript><p>Enable JavaScript to display the audio and spectrogram comparisons, or <a href="audio/p257_334_ASGNet-zero.flac">download the single-sample ASGNet example</a>.</p></noscript>
     </section>
 
 

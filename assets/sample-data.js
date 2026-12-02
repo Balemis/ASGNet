@@ -1,6 +1,6 @@
 window.SSGNET_SAMPLE = {
-  "id": "p232_030",
-  "duration": 3.8489375,
+  "id": "p257_334",
+  "duration": 2.49,
   "sampleRate": 16000,
   "display": {
     "nFft": 512,
@@ -9,7 +9,7 @@ window.SSGNET_SAMPLE = {
       -80,
       0
     ],
-    "sharedReference": 0.24072781205177307,
+    "sharedReference": 0.18658076226711273,
     "maximumFrequencyKHz": 8
   },
   "methods": [
@@ -19,11 +19,11 @@ window.SSGNET_SAMPLE = {
       "variant": "reference",
       "family": "",
       "note": "Noisy waveform",
-      "audio": "audio/p232_030_noisy.flac",
+      "audio": "audio/p257_334_noisy.flac",
       "spectrogram": "assets/spectrogram-noisy.png",
-      "duration": 3.8489375,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "36fd45062c24d1763921f60c9dc969a3c7a2bab9e249ba30b65b56e3f27d73c7"
+      "sha256": "566fb61958218a9e6f1383c2d981f5d835ebd4a721c3e50278968118a3f14dea"
     },
     {
       "id": "clean",
@@ -31,11 +31,11 @@ window.SSGNET_SAMPLE = {
       "variant": "reference",
       "family": "",
       "note": "Reference speech",
-      "audio": "audio/p232_030_clean.flac",
+      "audio": "audio/p257_334_clean.flac",
       "spectrogram": "assets/spectrogram-clean.png",
-      "duration": 3.8489375,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "14c7ccdd7c5bc54f6f2a45ad252424752a0e1c8dfa57d78a65d782016719d04b"
+      "sha256": "937e030d2a9f5e8b81f5937801fcecb517325ffac3ee422069b138e9c86a761b"
     },
     {
       "id": "gtcrn",
@@ -43,11 +43,23 @@ window.SSGNET_SAMPLE = {
       "variant": "baseline",
       "family": "",
       "note": "Baseline",
-      "audio": "audio/p232_030_GTCRN.flac",
+      "audio": "audio/p257_334_GTCRN.flac",
       "spectrogram": "assets/spectrogram-gtcrn.png",
-      "duration": 3.8489375,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "c22d837da8b8357de2c0abbfe40a06599dc00e0045c49afbcbe02e4a81905a0b"
+      "sha256": "d12194443c5d6c474afcde4c9b0f7df7660be8cb39ef5387ae4de8c39772364b"
+    },
+    {
+      "id": "cofi-lite-large",
+      "label": "CoFi-Lite (Large)",
+      "variant": "baseline",
+      "family": "",
+      "note": "Baseline",
+      "audio": "audio/p257_334_CoFi-Lite-Large.flac",
+      "spectrogram": "assets/spectrogram-cofi-lite-large.png",
+      "duration": 2.49,
+      "sampleRate": 16000,
+      "sha256": "fc9b01b3c7dc568da3cfea84b33090db8c4c661500aab6ad75f0d9a6c9c2e0d5"
     },
     {
       "id": "rnnoise",
@@ -55,11 +67,11 @@ window.SSGNET_SAMPLE = {
       "variant": "baseline",
       "family": "",
       "note": "Baseline",
-      "audio": "audio/p232_030_RNNoise.flac",
+      "audio": "audio/p257_334_RNNoise.flac",
       "spectrogram": "assets/spectrogram-rnnoise.png",
-      "duration": 3.83,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "e0f11ec8680787e57f5fe1cf9126f9b7f17d4afd07fa64ffb3cc4a2b44e77c09"
+      "sha256": "964d293668c4d28406967124db8961ad92f63b4ff89b9cded51c9a8bbf742d11"
     },
     {
       "id": "convtasnet",
@@ -67,35 +79,35 @@ window.SSGNET_SAMPLE = {
       "variant": "baseline",
       "family": "",
       "note": "Baseline",
-      "audio": "audio/p232_030_Conv-TasNet.flac",
+      "audio": "audio/p257_334_Conv-TasNet.flac",
       "spectrogram": "assets/spectrogram-convtasnet.png",
-      "duration": 3.8489375,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "76d443f0b2e1591458e7cf801617923d68d2ebfc7d5dc8f724f1dc36d84bbe01"
+      "sha256": "ff60845609614645556011069fbb09efec66534c53dbf066249352cf4f047aea"
     },
     {
       "id": "gru-ssg",
-      "label": "ASGNet-GRU (1 ms)",
+      "label": "ASGNet (1 ms)",
       "variant": "ssg",
       "family": "GRU",
       "note": "1 ms algorithmic latency \u00b7 62.5 \u00b5s structural buffering latency",
-      "audio": "audio/p232_030_SSGNet-GRU64.flac",
+      "audio": "audio/p257_334_ASGNet-1ms-current.flac",
       "spectrogram": "assets/spectrogram-gru-ssg.png",
-      "duration": 3.8489375,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "9467d1dfec4ed5bf7f6e06bb4a01cbd5ed83d012cb8a0f1e7c91c5746a564980"
+      "sha256": "1aa1501a72171343ea87ae76be4fc8394c582a5859f9f0e7d105c6cad2eca83e"
     },
     {
       "id": "gru-single-sample",
-      "label": "ASGNet-GRU (zero look-ahead)",
+      "label": "ASGNet (zero look-ahead)",
       "variant": "ssg",
       "family": "GRU",
       "note": "0 \u00b5s algorithmic latency \u00b7 62.5 \u00b5s structural buffering latency",
-      "audio": "audio/p232_030_ASGNet-GRU-1Sample.flac",
+      "audio": "audio/p257_334_ASGNet-zero.flac",
       "spectrogram": "assets/spectrogram-gru-single-sample.png",
-      "duration": 3.8489375,
+      "duration": 2.49,
       "sampleRate": 16000,
-      "sha256": "5dd7f5409f325422199ecc2bae1d4e6a55148d6cdfc9512a2706289134b53c72"
+      "sha256": "49caefbe3770d9e119540e05d6cc9f32dcb52db6c39275c44ce1155fec96c08f"
     }
   ]
 };
