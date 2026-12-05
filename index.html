@@ -33,23 +33,15 @@
         <div><dt>Parameters</dt><dd>49.95 <span>K</span></dd></div>
         <div><dt>Matrix cost</dt><dd>0.43 <span>G MACs/s</span></dd></div>
       </dl>
-      <p class="metric-note">Zero-look-ahead ASGNet at 16 kHz. The waveform encoder uses kernel size <var>K</var> = 1 and stride <var>S</var> = 1. The spectral window and hop are <var>W</var> = 64 and <var>H</var> = 32 samples.</p>
     </section>
 
     <section id="overview" class="section overview-section" aria-labelledby="overview-heading">
       <div class="section-heading"><div><h2 id="overview-heading">Proposed method</h2></div></div>
-      <p class="section-intro">The Waveform Enhancement Branch encodes the noisy waveform one sample at a time. The Auxiliary Spectral Branch uses historical spectra to guide enhancement without adding waveform look-ahead.</p>
       <figure class="architecture-figure"><a href="assets/architecture.png" target="_blank" rel="noopener"><img src="assets/architecture.png" alt="ASGNet architecture showing channel-wise gating before the waveform GRU and gate reuse across successive samples." loading="lazy"></a><figcaption>(A) Waveform Enhancement Branch (blue) and Auxiliary Spectral Branch (orange). (B) Auxiliary Spectral Gating.</figcaption></figure>
-      <ol class="mechanism">
-        <li><div><h3>Waveform encoding</h3><p>A one-dimensional convolution encodes the noisy waveform with a stride of one sample.</p></div></li>
-        <li><div><h3>Auxiliary spectral gating</h3><p>The auxiliary branch encodes each log-magnitude spectrum along frequency, averages the frequency features, and updates a temporal GRU. It projects the GRU state to channel-wise gates that scale successive waveform encoder features until the next spectral hop.</p></div></li>
-        <li><div><h3>Waveform reconstruction</h3><p>A unidirectional GRU processes the gated features. A pointwise decoder predicts a residual that is added to the noisy sample to produce the enhanced sample.</p></div></li>
-      </ol>
     </section>
 
     <section id="audio" class="section audio-section" aria-labelledby="audio-heading">
       <div class="section-heading"><h2 id="audio-heading">Comparison with representative methods</h2><span class="sample-chip">VoiceBank+DEMAND</span></div>
-      <p class="section-intro">All samples are from the same test utterance. ASGNet is shown at 0 µs and 1 ms algorithmic latency, with 62.5 µs structural buffering latency in both cases.</p>
       <div id="baseline-samples" class="comparison-panel">
         <div class="comparison-toolbar">
           <p>Shared spectrogram magnitude scale (−80 to 0 dB)</p>

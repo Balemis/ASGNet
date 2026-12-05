@@ -86,8 +86,8 @@
     image.src = method.spectrogram;
     image.alt = `Spectrogram of ${method.label} speech`;
     image.loading = "lazy";
-    image.width = 483;
-    image.height = 257;
+    image.width = Math.ceil(sample.duration * sample.sampleRate / sample.display.hop) + 1;
+    image.height = sample.display.nFft / 2 + 1;
     link.append(image);
     const playhead = document.createElement("span");
     playhead.className = "playhead";
