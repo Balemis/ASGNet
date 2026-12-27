@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VoiceBank+DEMAND audio examples for the Auxiliary Spectral Gating Network (ASGNet), including the zero-look-ahead GRU model with single-sample buffering.">
+  <meta name="description" content="Online audio examples for ASGNet, an ultra low-latency time-domain speech enhancement method with auxiliary spectral gating.">
   <meta name="theme-color" content="#235d8b">
   <title>ASGNet — Audio Demo</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -25,13 +25,13 @@
       <h1 id="paper-title">Ultra Low-Latency Time-Domain Speech Enhancement via Auxiliary Spectral Gating</h1>
       <p class="authors">Xiang Ye <span>·</span> Wenbin Jiang <span>·</span> Jiatao Yan</p>
       <p class="affiliation">School of Communication Engineering, Hangzhou Dianzi University, Hangzhou, China</p>
-    <section id="abstract" class="hero-abstract" aria-labelledby="abstract-heading"><div class="section-heading"><div><h2 id="abstract-heading">Abstract</h2></div></div><div class="abstract-copy"><p>Most time–frequency domain speech enhancement methods incur substantial computational costs under stringent latency constraints due to increased frame processing rates, whereas time-domain methods can achieve sample-level latency but typically lack explicit spectral modeling. To address these limitations, this letter proposes an ultra low-latency time-domain speech enhancement method with auxiliary spectral gating. Specifically, the proposed method performs sample-wise speech enhancement through temporal modeling and direct waveform reconstruction. The auxiliary spectral module processes historical spectra at a low frame rate to generate channel-wise gates that modulate the encoded waveform features, with gate reuse across successive waveform updates enabling spectral gating with low computational overhead and no additional waveform look-ahead. Experiments on the VoiceBank+DEMAND benchmark demonstrate the effectiveness of the proposed method across different temporal backbones. With zero algorithmic latency and 62.5 µs structural buffering latency at 16 kHz, ASGNet achieves a PESQ of 2.48, eSTOI of 0.84, and SI-SNR of 16.89 dB with only 49.95 K parameters and 0.43 G MACs/s.</p></div></section>
+    <section id="abstract" class="hero-abstract" aria-labelledby="abstract-heading"><div class="section-heading"><div><h2 id="abstract-heading">Abstract</h2></div></div><div class="abstract-copy"><p>Most time–frequency domain speech enhancement methods incur substantial computational costs under stringent latency constraints due to increased frame processing rates, whereas time-domain methods can achieve sample-level latency but typically lack explicit spectral modeling. To address these limitations, this letter proposes an ultra low-latency time-domain speech enhancement method with auxiliary spectral gating for sample-wise streaming inference. Specifically, the proposed method performs sample-wise speech enhancement through temporal modeling and direct waveform reconstruction. The auxiliary spectral module processes historical spectra at a low frame rate to generate channel-wise gates that modulate the encoded waveform features, with gate reuse across successive waveform updates enabling spectral gating with low computational overhead and no additional waveform look-ahead. Experiments on the VoiceBank+DEMAND benchmark demonstrate the effectiveness of the proposed method across different temporal backbones. With zero algorithmic latency and 62.5 µs structural buffering latency at 16 kHz, ASGNet achieves a PESQ of 2.50, eSTOI of 0.84, and SI-SNR of 16.84 dB with only 50.02 K parameters and 0.46 G MACs/s.</p></div></section>
       <a class="primary-link" href="#audio">Listen to the samples <span aria-hidden="true">↓</span></a>
       <dl class="metrics" aria-label="ASGNet single-sample configuration">
-        <div><dt>Algorithmic latency</dt><dd>0 <span>µs</span></dd></div>
+        <div><dt>Algorithmic latency</dt><dd>0 <span>ms</span></dd></div>
         <div><dt>Structural buffering latency</dt><dd>62.5 <span>µs</span></dd></div>
-        <div><dt>Parameters</dt><dd>49.95 <span>K</span></dd></div>
-        <div><dt>Matrix cost</dt><dd>0.43 <span>G MACs/s</span></dd></div>
+        <div><dt>Parameters</dt><dd>50.02 <span>K</span></dd></div>
+        <div><dt>Matrix cost</dt><dd>0.46 <span>G MACs/s</span></dd></div>
       </dl>
     </section>
 
@@ -53,7 +53,7 @@
         </div>
         <div class="comparison-footer"><span id="playback-status" role="status" aria-live="polite">Ready to listen</span><span>Mono · 16 kHz · FLAC</span></div>
       </div>
-      <noscript><p>Enable JavaScript to display the audio and spectrogram comparisons, or <a href="audio/ASGNet-zero-lookahead.flac">download the single-sample ASGNet example</a>.</p></noscript>
+      <noscript><p>Enable JavaScript to display the audio and spectrogram comparisons, or <a href="audio/ASGNet-zero-lookahead/p232_030.flac">download the single-sample ASGNet example</a>.</p></noscript>
     </section>
 
 
