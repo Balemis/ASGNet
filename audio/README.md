@@ -11,7 +11,7 @@ This directory stores the FLAC samples used by the ASGNet paper and its suppleme
 | CoFi-Lite (Large) | Symmetric |    221    |    0.50    | 2.25 | 0.815 | 14.75 |   97.12   |    2.91    |
 | CoFi-Lite (Large) | Asymmetric |    221    |    0.50    | 2.23 | 0.820 | 14.26 |   98.08   |    2.97    |
 
-The asymmetric STFT retains better GTCRN performance under the same low-latency condition, while CoFi-Lite shows comparable performance with a small metric-dependent variation.
+<p><big>The asymmetric STFT retains better GTCRN performance under the same low-latency condition, while CoFi-Lite shows comparable performance with a small metric-dependent variation.</big></p>
 
 ### Table 2. Comparison of GTCRN under different Analysis/Synthesis windows sizes, hop sizes, and latencies.
 
@@ -27,7 +27,7 @@ The asymmetric STFT retains better GTCRN performance under the same low-latency 
 | GTCRN |       512       |        64        | 32 |      2      |     24     |    0.25    | 2.46 | 0.825 | 15.71 |   98.25   |    3.00    |
 | GTCRN |       512       |        32        | 16 |      1      |     24     |    0.51    | 2.35 | 0.817 | 14.21 |   97.98   |    2.98    |
 
-As latency decreases from 16 ms to 1 ms, enhancement performance deteriorates while computational complexity increases. The asymmetric configurations retain a longer analysis window, which helps preserve performance relative to the corresponding short symmetric windows.
+<p><big>As latency decreases from 16 ms to 1 ms, enhancement performance deteriorates while computational complexity increases. The asymmetric configurations retain a longer analysis window, which helps preserve performance relative to the corresponding short symmetric windows.</big></p>
 
 ### Table 3. Comparison of ULCNet variants with symmetric and asymmetric STFT configurations.
 
@@ -40,7 +40,7 @@ As latency decreases from 16 ms to 1 ms, enhancement performance deteriorates wh
 |  ULCNet-MS  |       512       |        32        | 16 |    686    |    2.45    | 2.35 | 0.826 | 14.82 |   98.61   |    3.02    |
 |  ULCNet-MS  |       32       |        32        | 16 |    686    |    2.45    | 2.20 | 0.811 | 13.14 |   98.18   |    2.98    |
 
-ULCNet-MS achieves better enhancement performance than ULCNet-Freq under low-latency operation. The asymmetric configuration also preserves low-latency performance more effectively than the short symmetric configuration.
+<p><big>ULCNet-MS achieves better enhancement performance than ULCNet-Freq under low-latency operation. The asymmetric configuration also preserves low-latency performance more effectively than the short symmetric configuration.</big></p>
 
 ## Audio structure
 
