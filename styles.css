@@ -162,3 +162,179 @@ audio { display: block; width: 100%; min-width: 0; height: 34px; }
 }
 @media (max-width: 360px) { .topbar nav a:first-child { display: none; } .comparison-footer { flex-direction: column; gap: 3px; } }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+.supplementary-note { max-width: none; text-align: center; font-size: 15px; white-space: nowrap; margin: 0 auto 24px; }
+@media (max-width: 760px) { .supplementary-note { white-space: normal; } }
+/* Improve readability for supporting text while preserving title sizes. */
+nav a { font-size: 14px; }
+.eyebrow { font-size: 12px; }
+.authors { font-size: 16px; }
+.affiliation { font-size: 14px; }
+.abstract-copy { font-size: 15px; }
+.primary-link { font-size: 14px; }
+.metrics dt { font-size: 12px; }
+.metrics dd span { font-size: 15px; }
+.metric-note { font-size: 12px; }
+.sample-chip { font-size: 12px; }
+.comparison-toolbar p { font-size: 13px; }
+.sync-option, .text-button { font-size: 12px; }
+.list-heading { font-size: 11px; }
+.method-name { font-size: 14px; }
+.method-label small { font-size: 11px; }
+.download-link { font-size: 10px; }
+.frequency-ticks, .time-axis { font-size: 9px; }
+.comparison-footer { font-size: 11px; }
+.architecture-figure figcaption { font-size: 12px; }
+.site-footer { font-size: 12px; }
+@media (max-width: 1000px) {
+  .sync-option { font-size: 11px; }
+}
+@media (max-width: 700px) {
+  nav a { font-size: 12px; }
+  .eyebrow { font-size: 10px; }
+  .authors { font-size: 13px; }
+  .affiliation { font-size: 12px; }
+  .abstract-copy { font-size: 14px; }
+  .primary-link { font-size: 13px; }
+  .metrics dt { font-size: 11px; }
+  .metrics dd span { font-size: 13px; }
+  .metric-note { font-size: 11px; }
+  .sample-chip { font-size: 12px; }
+  .comparison-toolbar p { font-size: 13px; }
+  .sync-option, .text-button { font-size: 11px; }
+  .list-heading { font-size: 11px; }
+  .method-name { font-size: 13px; }
+  .method-label small { font-size: 11px; }
+  .download-link { font-size: 10px; }
+  .frequency-ticks, .time-axis { font-size: 9px; }
+  .comparison-footer { font-size: 10px; }
+  .architecture-figure figcaption { font-size: 10px; }
+  .site-footer { font-size: 11px; }
+}
+/* Larger supporting text for improved readability. */
+nav a { font-size: 15px; }
+.eyebrow { font-size: 13px; }
+.authors { font-size: 17px; }
+.affiliation { font-size: 15px; }
+.abstract-copy { font-size: 16px; }
+.primary-link { font-size: 15px; }
+.metrics dt { font-size: 13px; }
+.metrics dd span { font-size: 16px; }
+.metric-note { font-size: 13px; }
+.sample-chip { font-size: 13px; }
+.comparison-toolbar p { font-size: 14px; }
+.sync-option, .text-button { font-size: 13px; }
+.list-heading { font-size: 12px; }
+.method-name { font-size: 15px; }
+.method-label small { font-size: 12px; }
+.download-link { font-size: 11px; }
+.frequency-ticks, .time-axis { font-size: 10px; }
+.comparison-footer { font-size: 12px; }
+.architecture-figure figcaption { font-size: 13px; }
+.site-footer { font-size: 13px; }
+@media (max-width: 700px) {
+  nav a { font-size: 13px; }
+  .eyebrow { font-size: 11px; }
+  .authors { font-size: 14px; }
+  .affiliation { font-size: 13px; }
+  .abstract-copy { font-size: 15px; }
+  .primary-link { font-size: 14px; }
+  .metrics dt { font-size: 12px; }
+  .metrics dd span { font-size: 14px; }
+  .metric-note { font-size: 12px; }
+  .sample-chip { font-size: 13px; }
+  .comparison-toolbar p { font-size: 14px; }
+  .sync-option, .text-button { font-size: 12px; }
+  .list-heading { font-size: 12px; }
+  .method-name { font-size: 14px; }
+  .method-label small { font-size: 12px; }
+  .download-link { font-size: 11px; }
+  .frequency-ticks, .time-axis { font-size: 10px; }
+  .comparison-footer { font-size: 11px; }
+  .architecture-figure figcaption { font-size: 11px; }
+  .site-footer { font-size: 12px; }
+}
+.method-label small { font-size: 13px; }
+@media (max-width: 700px) { .method-label small { font-size: 13px; } }
+/* Final readability increase for all non-title text. */
+nav a { font-size: 17px; }
+.eyebrow { font-size: 15px; }
+.authors { font-size: 19px; }
+.affiliation { font-size: 17px; }
+.abstract-copy { font-size: 18px; }
+.primary-link { font-size: 17px; }
+.metrics dt { font-size: 15px; }
+.metrics dd span { font-size: 18px; }
+.metric-note { font-size: 15px; }
+.sample-chip { font-size: 15px; }
+.comparison-toolbar p { font-size: 16px; }
+.sync-option, .text-button { font-size: 15px; }
+.list-heading { font-size: 14px; }
+.method-name { font-size: 17px; }
+.method-label small { font-size: 15px; }
+.download-link { font-size: 13px; }
+.frequency-ticks, .time-axis { font-size: 12px; }
+.comparison-footer { font-size: 14px; }
+.architecture-figure figcaption { font-size: 15px; }
+.site-footer { font-size: 15px; }
+.supplementary-note { font-size: 17px; }
+@media (max-width: 700px) {
+  nav a { font-size: 15px; }
+  .eyebrow { font-size: 13px; }
+  .authors { font-size: 16px; }
+  .affiliation { font-size: 15px; }
+  .abstract-copy { font-size: 17px; }
+  .primary-link { font-size: 16px; }
+  .metrics dt { font-size: 14px; }
+  .metrics dd span { font-size: 16px; }
+  .metric-note { font-size: 14px; }
+  .sample-chip { font-size: 15px; }
+  .comparison-toolbar p { font-size: 16px; }
+  .sync-option, .text-button { font-size: 14px; }
+  .list-heading { font-size: 14px; }
+  .method-name { font-size: 16px; }
+  .method-label small { font-size: 15px; }
+  .download-link { font-size: 13px; }
+  .frequency-ticks, .time-axis { font-size: 12px; }
+  .comparison-footer { font-size: 13px; }
+  .architecture-figure figcaption { font-size: 13px; }
+  .site-footer { font-size: 14px; }
+  .supplementary-note { font-size: 17px; }
+}
+/* Give the proposed-method architecture more visual space. */
+@media (min-width: 1001px) {
+  .architecture-figure { margin-left: -42px; margin-right: -42px; }
+  .architecture-figure img { width: 100%; }
+}
+@media (max-width: 1000px) {
+  .architecture-figure img { width: 100%; }
+}
+.spectrogram-frame.is-loading .spectrogram-loading,
+.spectrogram-frame.is-error .spectrogram-loading { display: flex; }
+.spectrogram-frame.is-ready .spectrogram-loading { display: none; }
+.spectrogram-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #08070b;
+  color: #dce5ec;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.spectrogram-frame.is-loading .spectrogram-loading::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8498aa;
+  border-top-color: #e8a067;
+  border-radius: 50%;
+  animation: spectrogram-spin .8s linear infinite;
+}
+.spectrogram-frame.is-error .spectrogram-loading { color: #f3c6a4; }
+@keyframes spectrogram-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spectrogram-frame.is-loading .spectrogram-loading::before { animation: none; }
+}

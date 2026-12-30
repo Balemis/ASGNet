@@ -86,7 +86,21 @@
     image.src = method.spectrogram;
     image.alt = `Spectrogram of ${method.label} speech`;
     image.loading = "lazy";
-    link.append(image);
+    const loading = document.createElement("span");
+    loading.className = "spectrogram-loading";
+    loading.textContent = "Loading spectrogram";
+    loading.setAttribute("role", "status");
+    link.append(image, loading);
+    const setImageState = (state) => {
+      frame.classList.remove("is-loading", "is-ready", "is-error");
+      frame.classList.add(state);
+    };
+    image.addEventListener("load", () => setImageState("is-ready"), { once: true });
+    image.addEventListener("error", () => {
+      loading.textContent = "Spectrogram unavailable";
+      setImageState("is-error");
+    }, { once: true });
+    frame.classList.add(image.complete && image.naturalWidth ? "is-ready" : "is-loading");
     const playhead = document.createElement("span");
     playhead.className = "playhead";
     playhead.setAttribute("aria-hidden", "true");
