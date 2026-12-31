@@ -11,9 +11,10 @@ This directory stores the FLAC samples used by the ASGNet paper and its suppleme
 | CoFi-Lite (Large) | Symmetric |    221    |    0.50    | 2.25 | 0.815 | 14.75 |   97.12   |    2.91    |
 | CoFi-Lite (Large) | Asymmetric |    221    |    0.50    | 2.23 | 0.820 | 14.26 |   98.08   |    2.97    |
 
-<p><big>The asymmetric STFT retains better GTCRN performance under the same low-latency condition, while CoFi-Lite shows comparable performance with a small metric-dependent variation.</big></p>
+The asymmetric configuration, which preserves a longer analysis context while maintaining a short synthesis window, offers
+several performance advantages over the symmetric configuration. Specifically, it yields higher PESQ, HASPI, and DNSMOS OVL scores for GTCRN and higher eSTOI, HASPI, and DNSMOS OVL scores for CoFi-Lite, demonstrating the benefits of asymmetric windowing under low-latency constraints.
 
-### Table 2. Comparison of GTCRN under different Analysis/Synthesis windows sizes, hop sizes, and latencies.
+### Table 2. Comparison of GTCRN under different Analysis/Synthesis windows size, hop size, and latency.
 
 | Model | Analysis window | Synthesis window | Hop | Latency (ms) | Param. (K) | MACs (G/s) | PESQ | eSTOI | SI-SNR | HASPI (%) | DNSMOS OVL |
 | :---: | :-------------: | :--------------: | :-: | :----------: | :--------: | :--------: | :--: | :---: | :----: | :-------: | :--------: |
@@ -27,7 +28,7 @@ This directory stores the FLAC samples used by the ASGNet paper and its suppleme
 | GTCRN |       512       |        64        | 32 |      2      |     24     |    0.25    | 2.46 | 0.825 | 15.71 |   98.25   |    3.00    |
 | GTCRN |       512       |        32        | 16 |      1      |     24     |    0.51    | 2.35 | 0.817 | 14.21 |   97.98   |    2.98    |
 
-<p><big>As latency decreases from 16 ms to 1 ms, enhancement performance deteriorates while computational complexity increases. The asymmetric configurations retain a longer analysis window, which helps preserve performance relative to the corresponding short symmetric windows.</big></p>
+The first five rows use symmetric STFT, and the last four rows use asymmetric STFT. As algorithmic latency decreases from 16 ms to 1 ms, enhancement performance decreases while computational complexity increases (e.g., PESQ drops from 2.87 to 2.23 and 2.35 for symmetric and asymmetric STFT, respectively, while MACs increase from 0.03 to 0.51). The asymmetric configurations retain a longer analysis window, which helps preserve performance relative to the corresponding short symmetric windows.
 
 ### Table 3. Comparison of ULCNet variants with symmetric and asymmetric STFT configurations.
 
@@ -40,7 +41,7 @@ This directory stores the FLAC samples used by the ASGNet paper and its suppleme
 |  ULCNet-MS  |       512       |        32        | 16 |    686    |    2.45    | 2.35 | 0.826 | 14.82 |   98.61   |    3.02    |
 |  ULCNet-MS  |       32       |        32        | 16 |    686    |    2.45    | 2.20 | 0.811 | 13.14 |   98.18   |    2.98    |
 
-<p><big>ULCNet-MS achieves better enhancement performance than ULCNet-Freq under low-latency operation. The asymmetric configuration also preserves low-latency performance more effectively than the short symmetric configuration.</big></p>
+Although the original ULCNet paper reported better perceived denoising and noise suppression and a slightly higher SI-SDR for ULCNet-Freq, our results in Table 3 show that ULCNet-MS better preserves objective enhancement performance under reduced latency. The asymmetric configuration also preserves low-latency performance more effectively than the short symmetric configuration.
 
 ## Audio structure
 
